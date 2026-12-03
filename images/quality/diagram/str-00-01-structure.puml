@@ -1,0 +1,30 @@
+' 開発環境・品質編の構成（00 章）：道具をそろえる → テストを書く・調べる → チームで品質を保つ
+@startuml str-00-01-structure
+!include ../../frontend/diagram/_common.iuml
+top to bottom direction
+rectangle "第 1 部 道具をそろえる（01〜03 章）" as A #d6eaf8 {
+  rectangle "01\n品質とは" as a0 #white
+  rectangle "02\n開発環境" as a1 #white
+  rectangle "03\nMaven" as a2 #white
+  a0 -right-> a1
+  a1 -right-> a2
+}
+rectangle "第 2 部 テストを書く・調べる（04〜07 章）" as B #d5f5e3 {
+  rectangle "04\n単体テスト" as b0 #white
+  rectangle "05\nデバッガ" as b1 #white
+  rectangle "06\nテストケース" as b2 #white
+  rectangle "07\n結合テスト" as b3 #white
+  b0 -right-> b1
+  b1 -right-> b2
+  b2 -right-> b3
+}
+rectangle "第 3 部 チームで品質を保つ（08〜10 章）" as C #fff3cd {
+  rectangle "08\n書き方" as c0 #white
+  rectangle "09\nCI" as c1 #white
+  rectangle "10\nレビュー" as c2 #white
+  c0 -right-> c1
+  c1 -right-> c2
+}
+A -down-> B
+B -down-> C
+@enduml
