@@ -28,6 +28,8 @@ Docker Desktop は、**無料で使える条件が決まっています**。大�
 
 ## 2. インストール（Windows）
 
+Docker のコンテナは、Linux の機能を使って動きます。そこで Windows では、**WSL 2**（Windows Subsystem for Linux。Windows の中で Linux を動かす、Microsoft の仕組み）を使います。中では軽い仮想マシンが動くため、パソコンの**仮想化**機能が必要です。
+
 ### 事前に確認すること
 
 - Windows 11（または対応する Windows 10）
@@ -74,7 +76,7 @@ Linux では、Docker Desktop ではなく **Docker Engine** を直接インス�
 docker version
 ```
 
-`Client` と `Server` の両方の情報が表示されれば成功です。`Server` が出ない場合は、Docker Desktop が起動していません。
+`Client`（命令を打つ側）と `Server`（コンテナを実際に動かす Docker Engine）の両方の情報が表示されれば成功です。`Server` が出ない場合は、Docker Desktop が起動していません。
 
 次に、動作確認用のイメージを動かします。
 
