@@ -1,8 +1,8 @@
-# 06. アプリとDBをComposeで動かす
+# 06. アプリと DB を Compose で動かす
 
-[📖 Dockerの目次](./00_はじめに.md#目次) ｜ [🏠 全体の目次](../README.md#目次)
+[📖 Docker の目次](./00_はじめに.md#目次) ｜ [🏠 全体の目次](../README.md#目次)
 
-[← 前へ：05 Dockerfileとイメージ作成](05_Dockerfileとイメージ作成.md) ｜ [次へ：07 チーム開発での使い方 →](07_チーム開発での使い方.md)
+[← 前へ：05 Dockerfile とイメージ作成](05_Dockerfileとイメージ作成.md) ｜ [次へ：07 チーム開発での使い方 →](07_チーム開発での使い方.md)
 
 ## この章のゴール
 - `compose.yaml` に、アプリ（`app`）のサービスを加えられる
@@ -85,7 +85,7 @@ docker compose -f compose.yaml -f compose.app.yaml up -d --build
 
 ## 3. 設定を環境変数で上書きする
 
-`application.properties` には、[4層アーキテクチャ編 07 章](../4層アーキテクチャ/07_Spring_Bootで書き直す.md#4-設定ファイル)で、次のように書きました。
+`application.properties` には、[4 層アーキテクチャ編 07 章](../4層アーキテクチャ/07_Spring_Bootで書き直す.md#4-設定ファイル)で、次のように書きました。
 
 ```properties
 spring.datasource.url=jdbc:postgresql://localhost:5432/grades_db
@@ -102,7 +102,7 @@ Spring Boot には、**環境変数で、設定ファイルの値を上書きで
 | `spring.datasource.password` | `SPRING_DATASOURCE_PASSWORD`（このアプリでは、下の注記のとおり `DB_PASSWORD` で渡す） |
 | `server.port` | `SERVER_PORT` |
 
-これで、**同じ jar（同じイメージ）**のまま、IDE では `localhost`、Compose では `db` と、**環境ごとに接続先を切り替えられます**。設定を変えるたびに、イメージを作り直す必要はありません。
+これで、**同じ jar**（同じイメージ）のまま、IDE では `localhost`、Compose では `db` と、**環境ごとに接続先を切り替えられます**。設定を変えるたびに、イメージを作り直す必要はありません。
 
 > [!NOTE]
 > **このアプリは、パスワードを `DB_PASSWORD` で受け取ります**。`application.properties` が `${DB_PASSWORD}` と書いていて、アプリの起動処理も、最初に環境変数 `DB_PASSWORD` があるかを確かめるためです（無いと、`環境変数 DB_PASSWORD が設定されていません` と表示して、起動せずに終わります）。そのため、`compose.app.yaml` では、`SPRING_DATASOURCE_PASSWORD` ではなく **`DB_PASSWORD`** にパスワードを入れます。値は、`.env` の `POSTGRES_PASSWORD` と同じです。
@@ -171,7 +171,7 @@ docker compose -f compose.yaml -f compose.app.yaml logs -f app
 > [!WARNING]
 > `ps`、`logs`、`down` などにも、**起動したときと同じ `-f` が必要**です。付けないと、`compose.yaml` だけを見るので、`no such service: app` になります。毎回打つのが面倒なら、[2 節](#2-app-サービスを加える)の TIP の `COMPOSE_FILE` を使います。
 
-`Started GradesApplication` と出れば、起動しています（`Ctrl + C` でログの表示を止めても、アプリは動いたままです）。[4層アーキテクチャ編 07 章 10 節](../4層アーキテクチャ/07_Spring_Bootで書き直す.md#10-動かして確かめる)の `curl` で、確かめます。
+`Started 成績管理アプリ` と出れば、起動しています（`Ctrl + C` でログの表示を止めても、アプリは動いたままです）。[4 層アーキテクチャ編 07 章 10 節](../4層アーキテクチャ/07_Spring_Bootで書き直す.md#10-動かして確かめる)の `curl` で、確かめます。
 
 ```bash
 curl http://localhost:8080/students/1/transcript
@@ -191,7 +191,7 @@ curl http://localhost:8080/students/1/transcript
 ```
 
 > [!NOTE]
-> このアプリには、`GET /students`（学生の一覧）はありません。ブラウザや `curl` で `/students` だけを開くと、`405 Method Not Allowed` になります。使える URL は、4層アーキテクチャ編 07 章 10 節にあります。
+> このアプリには、`GET /students`（学生の一覧）はありません。ブラウザや `curl` で `/students` だけを開くと、`405 Method Not Allowed` になります。使える URL は、4 層アーキテクチャ編 07 章 10 節にあります。
 
 <!-- 📷 SS: ../images/docker/desktop/dkr-06-01-compose-app.png -->
 > 📷 **スクショ指定：`dkr-06-01-compose-app.png`**
@@ -227,6 +227,6 @@ docker compose -f compose.yaml -f compose.app.yaml up -d --build app
 
 ---
 
-[← 前へ：05 Dockerfileとイメージ作成](05_Dockerfileとイメージ作成.md) ｜ [次へ：07 チーム開発での使い方 →](07_チーム開発での使い方.md)
+[← 前へ：05 Dockerfile とイメージ作成](05_Dockerfileとイメージ作成.md) ｜ [次へ：07 チーム開発での使い方 →](07_チーム開発での使い方.md)
 
-[📖 Dockerの目次](./00_はじめに.md#目次) ｜ [🏠 全体の目次](../README.md#目次)
+[📖 Docker の目次](./00_はじめに.md#目次) ｜ [🏠 全体の目次](../README.md#目次)

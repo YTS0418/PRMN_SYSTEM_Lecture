@@ -1,8 +1,8 @@
-# 03. Dockerの基本操作
+# 03. Docker の基本操作
 
-[📖 Dockerの目次](./00_はじめに.md#目次) ｜ [🏠 全体の目次](../README.md#目次)
+[📖 Docker の目次](./00_はじめに.md#目次) ｜ [🏠 全体の目次](../README.md#目次)
 
-[← 前へ：02 Docker導入](02_Docker導入.md) ｜ [次へ：04 Docker Compose入門 →](04_Docker_Compose入門.md)
+[← 前へ：02 Docker 導入](02_Docker導入.md) ｜ [次へ：04 Docker Compose 入門 →](04_Docker_Compose入門.md)
 
 ## この章のゴール
 - `docker run` で PostgreSQL のコンテナを起動し、`psql` で接続できる
@@ -194,11 +194,11 @@ docker volume rm grades-pgdata      # 削除（中のデータも消える）
 | コンテナがすぐ終了する（`docker ps` に出ない） | `docker logs コンテナ名` で原因を見る。`POSTGRES_PASSWORD` の付け忘れが多い |
 | 環境変数 `POSTGRES_PASSWORD` を変えたのにパスワードが変わらない | ボリュームに**すでにデータがある**と、初回起動時の設定は使われない。ボリュームを消して作り直す（データも消える） |
 | `docker rm` したらデータが消えた | ボリュームを使っていなかった。[5 節](#5-ボリュームでデータを残す)のとおり `-v` を付ける |
-| `docker exec` で `the input device is not a TTY` | PowerShell や MinTTY で対話モードが使えない。`winpty docker exec -it ...` を試すか、PowerShell / コマンドプロンプトで実行する |
+| `docker exec` で `the input device is not a TTY` | Git Bash の端末（MinTTY）では、対話モードが使えないことがある。`winpty docker exec -it ...` を試すか、PowerShell / コマンドプロンプトで実行する |
 | `docker exec` で `No such container` | コンテナが停止している。`docker ps -a` で確認して `docker start` する |
 
 ---
 
-[← 前へ：02 Docker導入](02_Docker導入.md) ｜ [次へ：04 Docker Compose入門 →](04_Docker_Compose入門.md)
+[← 前へ：02 Docker 導入](02_Docker導入.md) ｜ [次へ：04 Docker Compose 入門 →](04_Docker_Compose入門.md)
 
-[📖 Dockerの目次](./00_はじめに.md#目次) ｜ [🏠 全体の目次](../README.md#目次)
+[📖 Docker の目次](./00_はじめに.md#目次) ｜ [🏠 全体の目次](../README.md#目次)

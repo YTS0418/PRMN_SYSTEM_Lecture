@@ -1,6 +1,6 @@
-# 07. Spring Bootで書き直す
+# 07. Spring Boot で書き直す
 
-[📖 4層アーキテクチャの目次](./00_はじめに.md#目次) ｜ [🏠 全体の目次](../README.md#目次)
+[📖 4 層アーキテクチャの目次](./00_はじめに.md#目次) ｜ [🏠 全体の目次](../README.md#目次)
 
 [← 前へ：06 サンプル実装の読み方](06_サンプル実装の読み方.md) ｜ [はじめに（目次）へ](00_はじめに.md)
 
@@ -65,8 +65,8 @@ flowchart LR
 | Packaging | Jar |
 | Java | **25** |
 
-<!-- 📷 SS: ../images/architecture/spring/spr-06-01-initializr.png -->
-> 📷 **スクショ指定：`spr-06-01-initializr.png`**
+<!-- 📷 SS: ../images/architecture/spring/spr-07-01-initializr.png -->
+> 📷 **スクショ指定：`spr-07-01-initializr.png`**
 > - 画面：[Spring Initializr](https://start.spring.io/) を開き、Project: Maven、Language: Java、Spring Boot は最新の安定版、Java: 25 を選んだ状態
 > - 強調：Project、Language、Spring Boot のバージョン、Java のバージョンの選択をそれぞれ赤枠で囲み、番号①〜④を振る
 
@@ -78,8 +78,8 @@ flowchart LR
 | **JDBC API** | `JdbcClient` など、JDBC を使いやすくする機能 |
 | **PostgreSQL Driver** | PostgreSQL に接続する JDBC ドライバ（データベース編 12 章） |
 
-<!-- 📷 SS: ../images/architecture/spring/spr-06-02-dependencies.png -->
-> 📷 **スクショ指定：`spr-06-02-dependencies.png`**
+<!-- 📷 SS: ../images/architecture/spring/spr-07-02-dependencies.png -->
+> 📷 **スクショ指定：`spr-07-02-dependencies.png`**
 > - 画面：Initializr の「ADD DEPENDENCIES」で Spring Web、JDBC API、PostgreSQL Driver を追加した状態
 > - 強調：追加した 3 つの依存関係と、「GENERATE」ボタンを赤枠で囲む
 
@@ -361,7 +361,7 @@ curl http://localhost:8080/students/1/transcript
 ### 確認すること
 
 - 存在しない学生（`/students/999/transcript`）で、`404` が返る
-- 範囲外の点数（150 など）で、`400` が返り、メッセージに「点数は0〜100にしてください」と出る（**Domain 層が出したエラー**）
+- 範囲外の点数（150 など）で、`400` が返り、メッセージに「点数は 0〜100 にしてください」と出る（**Domain 層が出したエラー**）
 - 一度成功した成績の登録をやり直すと、**同じ（学生, 科目, 年度）は上書き**される（`ON CONFLICT`）
 
 ## 11. よくあるミス
@@ -369,7 +369,7 @@ curl http://localhost:8080/students/1/transcript
 | ミス | 原因・対処 |
 |---|---|
 | 起動時に `Failed to configure a DataSource` | `application.properties` の接続先が違う、または PostgreSQL が起動していない。URL、ユーザー名、パスワードを確認する |
-| 起動時に `password authentication failed` | 環境変数 `DB_PASSWORD` が設定されていない、または間違っている |
+| 起動時に `password authentication failed` | 環境変数 `DB_PASSWORD` の値が間違っている（**未設定**のときは、接続の前に `環境変数 DB_PASSWORD が設定されていません` と表示して、起動せずに終わる） |
 | `No qualifying bean of type '学生リポジトリ'` | 実装クラスに `@Repository` が付いていない、または起動クラスのパッケージの外に置いている |
 | Controller にアクセスしても `404` になる | 起動クラスと違うパッケージに置いている、`@RequestMapping` の URL が違う |
 | `@Transactional` を付けたのに、取り消されない | チェック例外は取り消されない、または同じクラス内の呼び出しになっている |
@@ -382,4 +382,4 @@ curl http://localhost:8080/students/1/transcript
 
 [← 前へ：06 サンプル実装の読み方](06_サンプル実装の読み方.md) ｜ [はじめに（目次）へ](00_はじめに.md)
 
-[📖 4層アーキテクチャの目次](./00_はじめに.md#目次) ｜ [🏠 全体の目次](../README.md#目次)
+[📖 4 層アーキテクチャの目次](./00_はじめに.md#目次) ｜ [🏠 全体の目次](../README.md#目次)

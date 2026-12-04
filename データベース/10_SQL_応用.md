@@ -26,9 +26,12 @@
 
 ---
 
+> [!IMPORTANT]
+> この章の結果の表は、**サンプルデータ（`02_seed.sql`）を入れた直後の状態**の値です。09 章で `INSERT` / `UPDATE` / `DELETE` を試して、データが変わっているときは、`01_schema.sql` → `02_seed.sql` の順に流し直してから始めてください（やり方は [07 章](07_PostgreSQL環境構築.md) と同じです）。
+
 ## 1. 集約関数
 
-複数の行を**1 つの値にまとめる**関数です。
+複数の行を **1 つの値にまとめる**関数です。
 
 | 関数 | 内容 |
 |---|---|
@@ -39,7 +42,7 @@
 | `MAX(列)` / `MIN(列)` | 最大値 / 最小値 |
 
 ```sql
-SELECT COUNT(*) AS total, COUNT(score) AS graded, AVG(score) AS average FROM enrollments;
+SELECT COUNT(*) AS total, COUNT(score) AS graded, ROUND(AVG(score), 2) AS average FROM enrollments;
 ```
 
 | total | graded | average |
@@ -72,7 +75,7 @@ ORDER BY student_id;
 | 5 | 2 | 85.0 |
 | 6 | 2 | 66.0 |
 
-学生ごとの履修数と、評価済みの科目の平均点です。4層アーキテクチャ編の `履修一覧.平均点を計算する` が Java で計算していた平均点と同じものを、SQL の 1 文で求めています。
+学生ごとの履修数と、評価済みの科目の平均点です。4 層アーキテクチャ編の `履修一覧.平均点を計算する` が Java で計算していた平均点と同じものを、SQL の 1 文で求めています。
 
 > [!WARNING]
 > **`GROUP BY` を使うとき、`SELECT` に書ける列は、`GROUP BY` に指定した列と、集約関数だけ**です。`SELECT course_id, AVG(score) ... GROUP BY student_id` のように、グループにない列を書くとエラーになります。
@@ -158,6 +161,12 @@ flowchart LR
 
 **`LEFT JOIN`** は、**左側のテーブルの行をすべて残し**、右側に対応する行がなければ、右側の列を **NULL** にします。正式には `LEFT OUTER JOIN` と書きますが、`OUTER` は省略できます。
 
+まず、履修が 1 件もない学生を 1 人追加します（09 章で追加済みなら、この `INSERT` は不要です）。
+
+```sql
+INSERT INTO students (name, department_id, enrolled_year) VALUES ('Mika', 3, 2025);
+```
+
 ```sql
 SELECT s.name, COUNT(e.enrollment_id) AS courses
 FROM students s
@@ -174,7 +183,7 @@ ORDER BY s.student_id;
 | Sakura | 2 |
 | Ken | 2 |
 | Yuki | 2 |
-| （09 章で追加した Mika） | 0 |
+| Mika | 0 |
 
 | 種類 | 結果 |
 |---|---|
@@ -196,7 +205,7 @@ FROM enrollments
 WHERE score > (SELECT AVG(score) FROM enrollments);
 ```
 
-全体の平均（73.75）より高い点数の履修が、6 件出力されます。括弧の中の `SELECT` が先に実行されて**1 つの値**を返し、外側の条件に使われます。
+全体の平均（73.75）より高い点数の履修が、6 件出力されます。括弧の中の `SELECT` が先に実行されて **1 つの値**を返し、外側の条件に使われます。
 
 `IN` と組み合わせると、**複数の値**を条件にできます。
 
@@ -230,7 +239,7 @@ SELECT * FROM transcripts WHERE student_id = 1;
 | 利点 | 複雑な `JOIN` を隠せる。よく使う形を共通化できる |
 | 注意 | 元のテーブルの構造を変えると、ビューも影響を受ける |
 
-この `transcripts` ビューは、4層アーキテクチャ編の `成績一覧`（成績一覧の DTO）の元になるデータと同じ形です。
+この `transcripts` ビューは、4 層アーキテクチャ編の `成績一覧`（成績一覧の DTO）の元になるデータと同じ形です。
 
 > [!TIP]
 > 正規化（05 章）でテーブルを細かく分けると、取り出すときに `JOIN` が必要になります。`VIEW` は、**その面倒さを解消**する手段の 1 つです。
@@ -268,7 +277,7 @@ EXPLAIN SELECT * FROM enrollments WHERE course_id = 3;
 > [!WARNING]
 > **N+1 問題**：「学生 100 人の成績一覧」を作るとき、Java で「学生を 1 回取得 → 学生ごとに履修を 100 回取得」とすると、SQL が 101 回発行されて遅くなります。`JOIN` を使って 1 回で取得するようにします。
 
-4層アーキテクチャでは、これらの SQL は **Infrastructure 層**（Repository の実装）に書きます。Application 層や Domain 層に SQL は書きません（12 章）。
+4 層アーキテクチャでは、これらの SQL は **Infrastructure 層**（Repository の実装）に書きます。Application 層や Domain 層に SQL は書きません（12 章）。
 
 ## 11. よくあるミス
 

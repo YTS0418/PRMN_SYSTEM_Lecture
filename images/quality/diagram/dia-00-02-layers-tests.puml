@@ -1,0 +1,31 @@
+' 4 層と、それぞれの層を確かめるテスト（開発環境・品質編 00 章）
+@startuml dia-00-02-layers-tests
+!include ../../frontend/diagram/_common.iuml
+hide stereotype
+rectangle "CI（09 章）：PR のたびに ./mvnw test で、テストをまとめて実行する" as CI #eef6ff {
+  rectangle "テスト" as tests #white {
+    rectangle "画面のテスト（フロントエンド A1）" as tP #d6eaf8
+    rectangle "単体テスト：Repository を差し替える（04 章）" as tA #d5f5e3
+    rectangle "単体テスト：ルールを確かめる（04・06 章）" as tD #d5f5e3
+    rectangle "結合テスト：本物の PostgreSQL を使う（07 章）" as tI #fff3cd
+    tP -[hidden]down- tA
+    tA -[hidden]down- tD
+    tD -[hidden]down- tI
+  }
+  rectangle "アプリ（4 層）" as app #f4f4f4 {
+    rectangle "Presentation" as P #d6eaf8
+    rectangle "Application" as A #d5f5e3
+    rectangle "Domain" as D #d5f5e3
+    rectangle "Infrastructure" as I #fff3cd
+    P -down-> A
+    A -down-> D
+    I -up..> D : 実装する
+  }
+  database "PostgreSQL\n（Testcontainers）" as db #fff3cd
+  tP -right.> P : 確かめる
+  tA -right.> A : 確かめる
+  tD -right.> D : 確かめる
+  tI -right.> I : 確かめる
+  I -right-> db
+}
+@enduml

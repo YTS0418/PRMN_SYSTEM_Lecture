@@ -2,7 +2,7 @@
 
 [📖 フロントエンドの目次](./00_はじめに.md#目次) ｜ [🏠 全体の目次](../README.md#目次)
 
-[← 前へ：07 Grid で一覧を表示する](07_Gridで一覧を表示する.md) ｜ [次へ：09 4層とつなぐ →](09_4層とつなぐ.md)
+[← 前へ：07 Grid で一覧を表示する](07_Gridで一覧を表示する.md) ｜ [次へ：09 4 層とつなぐ →](09_4層とつなぐ.md)
 
 ## この章のゴール
 - **Binder** で、入力欄と、Java のオブジェクトを結びつけられる
@@ -54,11 +54,14 @@
 
 Binder に使う Java のオブジェクト（**Bean**）は、通常、**値を変更できる**クラス（getter / setter を持つクラス）です。ドメインの `record`（変更できない）は、そのままでは使えません。そこで、**画面の入力専用のクラス**（フォームの値を持つクラス）を作ります。
 
+> [!NOTE]
+> ここでいう **Bean（JavaBeans）** は、「getter / setter を持つ、ふつうの Java のクラス」のことです。Spring の **Bean**（DI コンテナが作って管理する部品。`@Service` などを付けたクラス）とは、**別のものです**。同じ「Bean」という言葉ですが、混同しないでください。
+
 ```java
 /** 学生の登録フォームの入力値（Presentation 層の、入力専用のクラス） */
 public class 学生登録フォーム {
     private String 氏名;
-    private Integer 学科ID;
+    private 学科 学科;                 // 選ばれた学科（ドメインの record）
     private Integer 入学年度;
     // getter / setter …
 }
@@ -68,18 +71,27 @@ public class 学生登録フォーム {
 var binder = new Binder<>(学生登録フォーム.class);
 
 binder.forField(氏名)
+      .asRequired("氏名を入力してください")
       .bind(学生登録フォーム::get氏名, 学生登録フォーム::set氏名);   // 入力欄 ↔ 項目
 
+binder.forField(学科)                                          // 学科の Select（05 章）
+      .asRequired("所属学科を選んでください")
+      .bind(学生登録フォーム::get学科, 学生登録フォーム::set学科);
+
 binder.forField(入学年度)
+      .asRequired("入学年度を入力してください")
       .bind(学生登録フォーム::get入学年度, 学生登録フォーム::set入学年度);
 ```
+
+> [!WARNING]
+> 入力欄を `bind` し忘れると、その項目は `null` のままです。たとえば `int` の引数に `null` の `Integer` を渡すと、`NullPointerException` で止まります。**`writeBean` で取り出す項目は、すべて `bind` し、必須の項目には `asRequired` を付けます。**
 
 ```java
 // 保存ボタンが押されたとき
 var 入力 = new 学生登録フォーム();
 try {
     binder.writeBean(入力);                       // チェックして、オブジェクトに書き込む
-    学生を登録する.実行する(入力.get氏名(), 入力.get学科ID(), 入力.get入学年度());
+    学生を登録する.実行する(入力.get氏名(), 入力.get学科().学科ID(), 入力.get入学年度());
 } catch (ValidationException e) {
     // 入力チェックに失敗（エラーは、すでに欄に表示されている）
 }
@@ -271,6 +283,6 @@ public class 学生登録ビュー extends VerticalLayout {
 
 ---
 
-[← 前へ：07 Grid で一覧を表示する](07_Gridで一覧を表示する.md) ｜ [次へ：09 4層とつなぐ →](09_4層とつなぐ.md)
+[← 前へ：07 Grid で一覧を表示する](07_Gridで一覧を表示する.md) ｜ [次へ：09 4 層とつなぐ →](09_4層とつなぐ.md)
 
 [📖 フロントエンドの目次](./00_はじめに.md#目次) ｜ [🏠 全体の目次](../README.md#目次)
