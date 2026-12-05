@@ -43,17 +43,11 @@ Docker のコンテナは、Linux の機能を使って動きます。そこで 
 4. スタートメニューから **Docker Desktop** を起動する。利用規約に同意する
 5. アカウントのサインインは、**スキップしても構いません**（イメージの取得だけなら不要）
 
-<!-- 📷 SS: ../images/docker/desktop/dkr-02-01-installer-wsl2.png -->
-> 📷 **スクショ指定：`dkr-02-01-installer-wsl2.png`**
-> - 画面：Docker Desktop インストーラの設定画面
-> - 強調：「Use WSL 2 instead of Hyper-V」のチェックを赤枠で囲む
+![Docker Desktop インストーラの設定画面](../images/docker/desktop/dkr-02-01-installer-wsl2.png)
 
 6. 画面左下に **Engine running**（緑のアイコン）と表示されれば、起動しています
 
-<!-- 📷 SS: ../images/docker/desktop/dkr-02-02-engine-running.png -->
-> 📷 **スクショ指定：`dkr-02-02-engine-running.png`**
-> - 画面：Docker Desktop のメイン画面
-> - 強調：左下の「Engine running」の表示を赤枠で囲む
+![Docker Desktop のメイン画面](../images/docker/desktop/dkr-02-02-engine-running.png)
 
 > [!TIP]
 > Docker Desktop は、ログイン時に自動で起動する設定になっていることがあります。メモリを使うので、使わない時間は、設定（歯車アイコン → General）で自動起動を切っても構いません。
