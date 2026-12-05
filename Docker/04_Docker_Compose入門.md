@@ -316,6 +316,9 @@ cp .env.example .env     # Windows の PowerShell なら Copy-Item .env.example 
 > [!NOTE]
 > アプリ側（Spring Boot）で `DB_PASSWORD` を環境変数で渡す方法は、[4 層アーキテクチャ編 07 章 4 節](../4層アーキテクチャ/07_Spring_Bootで書き直す.md#4-設定ファイル)にあります。考え方は同じです。
 
+> [!NOTE]
+> サーバーで使うときの、`.env` 以外の渡し方（secrets）は、[09 章](09_秘密情報の渡し方.md)にあります。
+
 ## 7. コマンド一覧
 
 | コマンド | 内容 |
