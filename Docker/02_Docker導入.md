@@ -99,10 +99,7 @@ sequenceDiagram
 docker compose version
 ```
 
-<!-- 📷 SS: ../images/docker/desktop/dkr-02-03-hello-world.png -->
-> 📷 **スクショ指定：`dkr-02-03-hello-world.png`**
-> - 画面：ターミナルで `docker run hello-world` を実行し、`Hello from Docker!` が表示された状態
-> - 強調：実行したコマンドと `Hello from Docker!` の行を赤枠で囲む（ユーザー名が写らないようにする）
+![コマンド実行画面](../images/docker/desktop/dkr-02-03-hello-world.png)
 
 ## 5. よくあるミス
 
