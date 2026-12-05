@@ -75,10 +75,7 @@ docker images             # 手元のイメージの一覧
 docker rmi postgres:18    # イメージの削除（それを使うコンテナが無いとき）
 ```
 
-<!-- 📷 SS: ../images/docker/desktop/dkr-03-01-docker-ps.png -->
-> 📷 **スクショ指定：`dkr-03-01-docker-ps.png`**
-> - 画面：ターミナルで `docker ps` を実行し、`grades-pg` が `Up` で表示された状態
-> - 強調：`grades-pg` の行（IMAGE、STATUS、PORTS）を赤枠で囲む
+![ターミナルでの「docker ps」実行画面](../images/docker/desktop/dkr-03-01-docker-ps.png)
 
 ## 3. コンテナの中で psql を使う
 
