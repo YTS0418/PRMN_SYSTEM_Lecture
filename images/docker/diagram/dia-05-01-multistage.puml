@@ -15,5 +15,5 @@ rectangle "ステージ 2：実行（JRE）\n最終イメージになる" as s2 
   rectangle "app.jar だけ" as r #white
   j -right-> r
 }
-jar -down-> r : COPY --from=build
+s1 -down-> s2 : COPY --from=build\n（app.jar だけをコピー）
 @enduml
