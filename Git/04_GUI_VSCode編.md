@@ -360,10 +360,7 @@ Git の操作は、主に次の 4 か所で行います。
 
 「…」 → **スタッシュ** → **スタッシュ (未追跡ファイルを含む)**（Stash (Include Untracked)）を選び、メッセージを入力して `Enter`。
 
-<!-- 📷 SS: ../images/git/vscode/vsc-11-01-stash-menu.png
-- 画面：「…」→「スタッシュ」のサブメニューを開いた状態
-- 強調：「スタッシュ」「スタッシュ (未追跡ファイルを含む)」「スタッシュを適用」「スタッシュのポップ」の項目を赤枠で囲む
--->
+![スタッシュの画面](../images/git/vscode/vsc-11-01-stash-menu.png)
 
 ### 戻す
 
@@ -389,10 +386,7 @@ PR は **GitHub の Web 画面で操作するのが基本**です（手順は 03
 1. 左端の **拡張機能** アイコンをクリックし、`GitHub Pull Requests` で検索する。
 2. 発行元が **GitHub** のものを選び、**インストール** をクリックする。
 
-<!-- 📷 SS: ../images/git/vscode/vsc-12-01-install-pr-extension.png
-- 画面：拡張機能ビューで「GitHub Pull Requests」を検索した結果
-- 強調：検索欄、発行元「GitHub」の表示、「インストール」ボタンを赤枠で囲む
--->
+![拡張機能のインストール画面](../images/git/vscode/vsc-12-01-install-pr-extension.png)
 
 ### PR を作る
 
@@ -400,10 +394,7 @@ PR は **GitHub の Web 画面で操作するのが基本**です（手順は 03
 2. ソース管理ビュー上部の **プル リクエストの作成** アイコン（または左端に追加された **GitHub** アイコン → **Create Pull Request**）をクリックする。
 3. **base**（取り込み先：`main`）と **compare**（自分のブランチ）、タイトル・説明を入力して **作成**（Create）をクリックする。
 
-<!-- 📷 SS: ../images/git/vscode/vsc-12-02-create-pr.png
-- 画面：PR 作成フォームを開いた状態（タイトル・説明を入力済み）
-- 強調：base / compare のブランチ指定、タイトル欄、説明欄、「作成」ボタンを赤枠で囲む
--->
+![拡張機能でのプルリクエスト画面](../images/git/vscode/vsc-12-02-create-pr.png)
 
 ### PR をレビューする
 
@@ -411,6 +402,7 @@ PR は **GitHub の Web 画面で操作するのが基本**です（手順は 03
 2. **Checkout** をクリックすると、その PR のブランチに切り替わり、手元で動かして確認できる。
 3. 変更ファイルを開き、行番号の横の **＋** からコメントを書ける。
 
+![拡張機能でのPRのレビュー画面](../images/git/vscode/vsc-12-03-review-pr.png)
 <!-- 📷 SS: ../images/git/vscode/vsc-12-03-review-pr.png
 - 画面：GitHub ビューで PR を開き、説明と変更ファイル一覧が表示された状態
 - 強調：PR 一覧、「Checkout」ボタン、変更ファイル一覧を赤枠で囲む
