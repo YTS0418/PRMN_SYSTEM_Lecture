@@ -51,6 +51,7 @@ docker run --name grades-pg -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=grades_
 docker ps
 ```
 
+![ターミナルでの「docker ps」実行画面](../images/docker/desktop/dkr-03-01-docker-ps.png)
 **動いている**コンテナの一覧です。`STATUS` が `Up` なら動いています。停止中も含めて見るときは `docker ps -a` です。
 
 ```bash
@@ -74,8 +75,6 @@ docker rm grades-pg       # 削除（先に停止が必要）
 docker images             # 手元のイメージの一覧
 docker rmi postgres:18    # イメージの削除（それを使うコンテナが無いとき）
 ```
-
-![ターミナルでの「docker ps」実行画面](../images/docker/desktop/dkr-03-01-docker-ps.png)
 
 ## 3. コンテナの中で psql を使う
 
