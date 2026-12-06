@@ -312,10 +312,7 @@ curl http://localhost:8080/students/1/transcript
 
 コマンドは、どれも `docker compose -f compose.yaml -f compose.app.yaml` の後ろに続けます。症状ごとの対処は、[8 節](#8-よくあるミス)にあります。
 
-<!-- 📷 SS: ../images/docker/desktop/dkr-06-01-compose-app.png -->
-> 📷 **スクショ指定：`dkr-06-01-compose-app.png`**
-> - 画面：Docker Desktop の「Containers」画面で、`db`（healthy）、`pgadmin`、`app` の 3 つが動いている状態
-> - 強調：3 つのサービス名と、`db` の healthy の表示を赤枠で囲む
+![Docker Desktop の Containers 画面で db、pgadmin、app の 3 つが動いている状態](../images/docker/desktop/dkr-06-01-compose-app.png)
 
 ## 6. アプリだけ作り直す
 

@@ -133,10 +133,7 @@ docker compose down       # 停止して、コンテナとネットワークを�
 > [!WARNING]
 > `docker compose down` は、**コンテナを削除しますが、ボリューム（データ）は残します**。`docker compose down -v` と `-v` を付けると、**ボリュームも消えて、データが全部なくなります**。付けるのは、「最初からやり直したい」ときだけです。
 
-<!-- 📷 SS: ../images/docker/desktop/dkr-04-01-containers-view.png -->
-> 📷 **スクショ指定：`dkr-04-01-containers-view.png`**
-> - 画面：Docker Desktop の「Containers」画面で、Compose のプロジェクト（フォルダ名）の下に `db` と `pgadmin` が動いている状態
-> - 強調：プロジェクト名、`db` と `pgadmin` の行、STATUS（Running）を赤枠で囲む
+![Docker Desktop の Containers 画面で compose-practice の下に db と pgadmin が起動している様子](../images/docker/desktop/dkr-04-01-containers-view.png)
 
 ## 4. 初期データを自動で入れる
 
@@ -215,10 +212,7 @@ SQL は、**ファイル名の順**（`01` → `02`）に実行されます。`P
 
 ブラウザで `http://localhost:5050` を開きます。`compose.yaml` に書いたメールアドレスとパスワードでログインします。
 
-<!-- 📷 SS: ../images/docker/desktop/dkr-04-02-pgadmin-login.png -->
-> 📷 **スクショ指定：`dkr-04-02-pgadmin-login.png`**
-> - 画面：ブラウザで `localhost:5050` を開いた pgAdmin のログイン画面
-> - 強調：アドレスバーの `localhost:5050` を赤枠で囲む
+![ブラウザで localhost:5050 を開いた pgAdmin のログイン画面](../images/docker/desktop/dkr-04-02-pgadmin-login.png)
 
 ログインできたら、pgAdmin に「どの DB を見に行くか」を登録します。
 
@@ -248,10 +242,7 @@ flowchart LR
     psql["パソコンの psql"] -->|"localhost:5432"| db
 ```
 
-<!-- 📷 SS: ../images/docker/desktop/dkr-04-03-pgadmin-register.png -->
-> 📷 **スクショ指定：`dkr-04-03-pgadmin-register.png`**
-> - 画面：pgAdmin の「Register - Server」ダイアログの Connection タブ
-> - 強調：Host name/address に `db` と入力した欄を赤枠で囲む（パスワード欄は空欄にする）
+![pgAdmin の Register - Server ダイアログの Connection タブ](../images/docker/desktop/dkr-04-03-pgadmin-register.png)
 
 > [!TIP]
 > パソコンに入れた psql や、IDE のデータベースツール（パソコン側で動くもの）は、これまでどおり `localhost:5432` につなぎます。**どこから見ているか**で、ホスト名が変わります。
