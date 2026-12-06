@@ -60,12 +60,13 @@ flowchart LR
 | Project | **Maven** |
 | Language | **Java** |
 | Spring Boot | 選べる**最新の安定版**（`SNAPSHOT` や `M1` などが付いていないもの） |
+| Group | `grades` |
 | Artifact | `grades` |
-| Package name | **`grades`**（初期値から書き換える。ここで決めたパッケージの下に、起動クラスが作られる） |
+| Package name | **`grades`**（Group と Artifact を入れると自動で変わるので、最後に書き換える。ここで決めたパッケージの下に、起動クラスが作られる） |
 | Packaging | Jar |
 | Java | **25** |
 
-![Spring Intializrの画面](../images/architecture/spring/spr-07-01-initializr.png)
+![Spring Initializrの画面](../images/architecture/spring/spr-07-01-initializr.png)
 
 右側の「ADD DEPENDENCIES」で、次の 3 つを追加します。
 
