@@ -193,19 +193,13 @@ TRUNCATE TABLE enrollments;
 | `\d students` | psql：列、型、制約、インデックス、参照している外部キー |
 | pgAdmin | 左のツリーで **Schemas → public → Tables** を展開する |
 
-<!-- 📷 SS: ../images/database/pgadmin/pga-08-01-tables-list.png -->
-> 📷 **スクショ指定：`pga-08-01-tables-list.png`**
-> - 画面：Object Explorer で `grades_db` → Schemas → public → Tables を展開し、5 つのテーブルが見える状態（右側に `students` のプロパティ）
-> - 強調：5 つのテーブル名（departments / teachers / students / courses / enrollments）を赤枠で囲む
+![テーブルの確認画面](../images/database/pgadmin/pga-08-01-tables-list.png)
 
 ### ER 図を自動で描く
 
 pgAdmin には、既存のテーブルから **ER 図を自動で描く機能**があります。`public` スキーマを右クリックし、**ERD For Schema** を選びます。設計（03・04 章）のとおりにできているかを、図で確認できます。
 
-<!-- 📷 SS: ../images/database/pgadmin/pga-08-02-erd-tool.png -->
-> 📷 **スクショ指定：`pga-08-02-erd-tool.png`**
-> - 画面：`public` スキーマを右クリック → 「ERD For Schema」で開いた ER 図
-> - 強調：5 つのテーブルと、それらをつなぐ外部キーの線を赤枠で囲む
+![自動生成されたER図の画像](../images/database/pgadmin/pga-08-02-erd-tool.png)
 
 ## 8. 01_schema.sql を読む
 
