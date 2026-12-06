@@ -43,17 +43,11 @@ Docker のコンテナは、Linux の機能を使って動きます。そこで 
 4. スタートメニューから **Docker Desktop** を起動する。利用規約に同意する
 5. アカウントのサインインは、**スキップしても構いません**（イメージの取得だけなら不要）
 
-<!-- 📷 SS: ../images/docker/desktop/dkr-02-01-installer-wsl2.png -->
-> 📷 **スクショ指定：`dkr-02-01-installer-wsl2.png`**
-> - 画面：Docker Desktop インストーラの設定画面
-> - 強調：「Use WSL 2 instead of Hyper-V」のチェックを赤枠で囲む
+![Docker Desktop インストーラの設定画面](../images/docker/desktop/dkr-02-01-installer-wsl2.png)
 
 6. 画面左下に **Engine running**（緑のアイコン）と表示されれば、起動しています
 
-<!-- 📷 SS: ../images/docker/desktop/dkr-02-02-engine-running.png -->
-> 📷 **スクショ指定：`dkr-02-02-engine-running.png`**
-> - 画面：Docker Desktop のメイン画面
-> - 強調：左下の「Engine running」の表示を赤枠で囲む
+![Docker Desktop のメイン画面](../images/docker/desktop/dkr-02-02-engine-running.png)
 
 > [!TIP]
 > Docker Desktop は、ログイン時に自動で起動する設定になっていることがあります。メモリを使うので、使わない時間は、設定（歯車アイコン → General）で自動起動を切っても構いません。
@@ -75,6 +69,7 @@ Linux では、Docker Desktop ではなく **Docker Engine** を直接インス�
 ```bash
 docker version
 ```
+![「docker version」コマンド実行画面](../images/docker/desktop/dkr-02-03-docker-version.png)
 
 `Client`（命令を打つ側）と `Server`（コンテナを実際に動かす Docker Engine）の両方の情報が表示されれば成功です。`Server` が出ない場合は、Docker Desktop が起動していません。
 
@@ -83,6 +78,7 @@ docker version
 ```bash
 docker run hello-world
 ```
+![「hello world」コマンド実行画面](../images/docker/desktop/dkr-02-04-hello-world.png)
 
 `Hello from Docker!` というメッセージが出れば、導入は完了です。内部では、次のことが起きています。
 
@@ -104,11 +100,7 @@ sequenceDiagram
 ```bash
 docker compose version
 ```
-
-<!-- 📷 SS: ../images/docker/desktop/dkr-02-03-hello-world.png -->
-> 📷 **スクショ指定：`dkr-02-03-hello-world.png`**
-> - 画面：ターミナルで `docker run hello-world` を実行し、`Hello from Docker!` が表示された状態
-> - 強調：実行したコマンドと `Hello from Docker!` の行を赤枠で囲む（ユーザー名が写らないようにする）
+![「compose version」コマンド実行画面](../images/docker/desktop/dkr-02-05-compose-version.png)
 
 ## 5. よくあるミス
 
