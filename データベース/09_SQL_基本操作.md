@@ -90,10 +90,7 @@ SELECT * FROM students;                  -- すべての列
 SELECT name, enrolled_year FROM students; -- 必要な列だけ
 ```
 
-<!-- 📷 SS: ../images/database/pgadmin/pga-09-01-select-result.png -->
-> 📷 **スクショ指定：`pga-09-01-select-result.png`**
-> - 画面：Query Tool で `SELECT * FROM students;` を実行し、6 行の結果が表示された状態
-> - 強調：実行した SQL と、結果の列見出し（student_id / name / department_id / enrolled_year）を赤枠で囲む
+![行の取り出しの実行画面](../images/database/pgadmin/pga-09-01-select-result.png)
 
 | 書き方 | 意味 |
 |---|---|
