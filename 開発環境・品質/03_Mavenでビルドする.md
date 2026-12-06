@@ -152,10 +152,7 @@ IntelliJ IDEA の右側の **Maven** ツールウィンドウから、同じ操�
 | ライブラリを確認 | Maven → Dependencies を開く | `./mvnw dependency:tree` |
 | `pom.xml` の変更を反映 | Maven ツールウィンドウの**再読み込み**ボタン | （毎回読み込むので不要） |
 
-<!-- 📷 SS: ../images/quality/intellij/ij-03-01-maven-window.png -->
-> 📷 **スクショ指定：`ij-03-01-maven-window.png`**
-> - 画面：Maven ツールウィンドウで Lifecycle を開いた状態
-> - 強調：① test　② 再読み込みボタン
+![Maven ツールウィンドウで Lifecycle を開いた状態（test と再読み込みボタン）](../images/quality/intellij/ij-03-01-maven-window.png)
 
 > [!IMPORTANT]
 > IntelliJ IDEA の ▶ ボタンでの実行は、初期設定では、**Maven を使わず IntelliJ IDEA 自身の仕組み**で行います。ふだんは ▶ が便利ですが、**PR を出す前には `./mvnw test` を実行**してください。CI が実行するのは、こちらです。
