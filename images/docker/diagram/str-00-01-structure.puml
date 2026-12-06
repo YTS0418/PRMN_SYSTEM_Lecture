@@ -16,10 +16,12 @@ rectangle "Compose（04〜06 章）" as B #d5f5e3 {
   b0 -right-> b1
   b1 -right-> b2
 }
-rectangle "運用（07〜08 章）" as C #fff3cd {
+rectangle "運用（07〜09 章）" as C #fff3cd {
   rectangle "07\nチーム開発" as c0 #white
   rectangle "08\n本番" as c1 #white
+  rectangle "09\n秘密情報" as c2 #white
   c0 -right-> c1
+  c1 -right-> c2
 }
 A -down-> B
 B -down-> C
