@@ -69,6 +69,7 @@ Linux では、Docker Desktop ではなく **Docker Engine** を直接インス�
 ```bash
 docker version
 ```
+![「docker version」コマンド実行画面](../images/docker/desktop/dkr-02-03-docker-version.png)
 
 `Client`（命令を打つ側）と `Server`（コンテナを実際に動かす Docker Engine）の両方の情報が表示されれば成功です。`Server` が出ない場合は、Docker Desktop が起動していません。
 
@@ -77,6 +78,7 @@ docker version
 ```bash
 docker run hello-world
 ```
+![「hello world」コマンド実行画面](../images/docker/desktop/dkr-02-04-hello-world.png)
 
 `Hello from Docker!` というメッセージが出れば、導入は完了です。内部では、次のことが起きています。
 
@@ -98,8 +100,7 @@ sequenceDiagram
 ```bash
 docker compose version
 ```
-
-![コマンド実行画面](../images/docker/desktop/dkr-02-03-hello-world.png)
+![「compose version」コマンド実行画面](../images/docker/desktop/dkr-02-05-compose-version.png)
 
 ## 5. よくあるミス
 
