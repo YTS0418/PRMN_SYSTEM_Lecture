@@ -60,15 +60,13 @@ flowchart LR
 | Project | **Maven** |
 | Language | **Java** |
 | Spring Boot | 選べる**最新の安定版**（`SNAPSHOT` や `M1` などが付いていないもの） |
+| Group | `grades` |
 | Artifact | `grades` |
-| Package name | **`grades`**（初期値から書き換える。ここで決めたパッケージの下に、起動クラスが作られる） |
+| Package name | **`grades`**（Group と Artifact を入れると自動で変わるので、最後に書き換える。ここで決めたパッケージの下に、起動クラスが作られる） |
 | Packaging | Jar |
 | Java | **25** |
 
-<!-- 📷 SS: ../images/architecture/spring/spr-07-01-initializr.png -->
-> 📷 **スクショ指定：`spr-07-01-initializr.png`**
-> - 画面：[Spring Initializr](https://start.spring.io/) を開き、Project: Maven、Language: Java、Spring Boot は最新の安定版、Java: 25 を選んだ状態
-> - 強調：Project、Language、Spring Boot のバージョン、Java のバージョンの選択をそれぞれ赤枠で囲み、番号①〜④を振る
+![Spring Initializrの画面](../images/architecture/spring/spr-07-01-initializr.png)
 
 右側の「ADD DEPENDENCIES」で、次の 3 つを追加します。
 
@@ -78,10 +76,7 @@ flowchart LR
 | **JDBC API** | `JdbcClient` など、JDBC を使いやすくする機能 |
 | **PostgreSQL Driver** | PostgreSQL に接続する JDBC ドライバ（データベース編 12 章） |
 
-<!-- 📷 SS: ../images/architecture/spring/spr-07-02-dependencies.png -->
-> 📷 **スクショ指定：`spr-07-02-dependencies.png`**
-> - 画面：Initializr の「ADD DEPENDENCIES」で Spring Web、JDBC API、PostgreSQL Driver を追加した状態
-> - 強調：追加した 3 つの依存関係と、「GENERATE」ボタンを赤枠で囲む
+![依存関係の追加画面](../images/architecture/spring/spr-07-02-dependencies.png)
 
 「GENERATE」でダウンロードした zip を展開し、IDE（IntelliJ IDEA や VSCode）で開きます。
 
