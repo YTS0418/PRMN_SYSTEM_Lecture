@@ -10,7 +10,7 @@ import struct
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
-CHAPTERS = ROOT / "フロントエンド"
+CHAPTERS = ROOT / "07_フロントエンド"
 MD_IMG = re.compile(r"!\[(?P<alt>[^\]]*)\]\((?P<path>\.\./images/frontend/app/[\w/\-]+\.png)\)")
 HTML_IMG = re.compile(r'<img src="(?P<path>\.\./images/frontend/app/[\w/\-]+\.png)" alt="(?P<alt>[^"]*)" width="(?P<w>\d+)">')
 
