@@ -11,7 +11,7 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
-CHAPTERS = ROOT / "07_フロントエンド"
+CHAPTERS = ROOT / "フロントエンド"
 DEFAULT_SAMPLE = ROOT.parent / "PRMN_SYSTEM_Sample/frontend/grades-vaadin/src"      # main と test の両方
 
 SAMPLE_REGION = re.compile(r"//\s*snippet:\s*(?P<id>[\w\-]+)\s*\n(?P<body>.*?)//\s*end snippet", re.S)
